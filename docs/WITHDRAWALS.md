@@ -10,6 +10,15 @@ Full means the entire current holding passed a complete guarded preflight. Parti
 
 The connected workspace also provides this check for the selected position. Use its tested quantity to populate the share editor, then request a fresh quote.
 
+## No-signature planning journey
+
+You can inspect a position, verify its route and target context, and leave the workspace without approving any transaction:
+
+1. Open **Withdrawal check**, enter a Stellar account address, and select a vault/output route. No wallet signature is requested.
+2. Inspect the returned tested shares, selected-token proceeds, maximum prepared network fee, and observed ledger.
+3. Optionally switch to **Choose an amount to receive**, enter a target output amount, and select **Find a withdrawal** to verify the route and target context.
+4. Close or navigate away from the workspace without clicking approve in Freighter. No transaction is signed or submitted, and no liquidity is reserved.
+
 ## Choose an amount to receive
 
 In the workspace withdrawal editor, change the sizing selector to **Choose an amount to receive**. Enter the amount in the selected output token and choose **Find a withdrawal**. The planner tests a bounded share spend against the complete flow. The review preserves the requested token minimum. Changing the position, output, amount or movement allowance clears the old quote/review.
