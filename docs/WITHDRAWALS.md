@@ -41,6 +41,11 @@ Open **Alerts** to read observations, mark notifications read, explicitly rearm 
 
 Access uses a random browser capability, stored locally and sent only in a request header. The backend stores its digest, not the capability. Losing browser storage loses access; there is no public watch lookup by account address. Removing a watch deletes its server observations and notifications. Expired/unavailable watches can also be removed from this browser.
 
+### Browser-local access and notification expectations
+
+- **Different browser or cleared storage:** Watches and alerts are tied to the random capability stored in the originating browser's local storage. Opening **Alerts** in a different browser, incognito profile, or after clearing site data will not show existing watches because there is no account-based lookup.
+- **Optional browser notifications:** Desktop/browser notifications are only delivered when (1) the **Alerts** page is open, (2) the user has granted browser notification permission, and (3) a complete preflight observation meets the receiving threshold. Unknown observations never create notifications.
+
 ## Verification
 
 `scripts/check-exit-tools.mjs` uses the isolated official Freighter profile and real API/RPC services. It verifies a target-token withdrawal, both migration directions, actual balance/receipt deltas, alert delivery, reload persistence and the single inset focus outline at mobile/tablet/desktop widths in both themes. Signed-operation checkpoints prevent reruns from duplicating a transaction. Public proof is maintained in the contracts repository under `evidence/freighter-exit-tools.json`; private extension credentials never belong in Git.
